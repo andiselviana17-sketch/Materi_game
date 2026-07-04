@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aplikasi bermain sambil berhitung menggunakan jari 1 sampai 10 untuk anak kelas 1 SD.">
+  <title>Ayo Berhitung dengan Jari</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero" aria-label="Pembuka aplikasi">
+      <div class="hero-copy">
+        <p class="school-badge">SDIT Ar-Rahmah</p>
+        <p class="eyebrow">Kelas 1 SD • Angka 1-10</p>
+        <h1>Ayo Bermain Sambil Berhitung</h1>
+        <p class="lead">Bismillah, belajar menghitung memakai jari, memilih angka yang benar, lalu menebalkan lambang bilangan dan nama bilangannya.</p>
+        <div class="hero-actions">
+          <a class="main-link" href="#counting">Mulai Berhitung</a>
+          <a class="main-link secondary" href="#trace">Latihan Menebalkan</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="kid">
+          <div class="face"></div>
+          <div class="hair"></div>
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="smile"></div>
+          <div class="shirt"></div>
+          <div class="tie"></div>
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+          <div class="shorts"></div>
+          <div class="leg left"></div>
+          <div class="leg right"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="material-panel" aria-label="Materi lambang dan nama bilangan">
+      <div class="material-card">
+        <p class="section-label">Materi Singkat</p>
+        <h2>Apa itu lambang dan nama bilangan?</h2>
+        <div class="material-grid">
+          <div class="mini-lesson blue">
+            <strong>Lambang bilangan</strong>
+            <p>Lambang bilangan adalah tanda angka yang kita tulis, misalnya 1, 2, 3, sampai 10.</p>
+          </div>
+          <div class="mini-lesson green">
+            <strong>Nama bilangan</strong>
+            <p>Nama bilangan adalah cara membaca angka, misalnya satu, dua, tiga, sampai sepuluh.</p>
+          </div>
+          <div class="mini-lesson yellow">
+            <strong>Contoh</strong>
+            <p>Lambang bilangannya 5, nama bilangannya lima. Kita bisa menghitungnya dengan 5 jari.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabs" aria-label="Pilihan kegiatan">
+      <button class="tab-button active" type="button" data-target="counting">Hitung Jari</button>
+      <button class="tab-button" type="button" data-target="quiz">Tebak Angka</button>
+      <button class="tab-button" type="button" data-target="trace">Tebalkan</button>
+    </section>
+
+    <section class="panel activity active" id="counting" aria-label="Kegiatan menghitung jari">
+      <div class="activity-head">
+        <div>
+          <p class="section-label">Kegiatan 1</p>
+          <h2>Hitung Jari 1 sampai 10</h2>
+          <p>Pilih angka, lihat jarinya, lalu ucapkan bersama-sama.</p>
+        </div>
+        <div class="big-number" id="selectedNumber">1</div>
+      </div>
+
+      <div class="finger-stage" id="fingerStage" aria-label="Gambar jari untuk dihitung"></div>
+
+      <div class="number-grid" id="numberGrid" aria-label="Pilihan angka 1 sampai 10"></div>
+
+      <div class="button-row">
+        <button class="action-button" type="button" id="sayNumberBtn">Dengarkan</button>
+        <button class="action-button orange" type="button" id="nextNumberBtn">Angka Berikutnya</button>
+      </div>
+    </section>
+
+    <section class="panel activity" id="quiz" aria-label="Kegiatan menebak angka dari jari">
+      <div class="activity-head">
+        <div>
+          <p class="section-label">Kegiatan 2</p>
+          <h2>Tebak Jumlah Jari</h2>
+          <p>Perhatikan gambar jari, lalu pilih angka yang sesuai.</p>
+        </div>
+        <div class="score">
+          Skor
+          <strong id="scoreText">0</strong>
+        </div>
+      </div>
+
+      <div class="finger-stage quiz-stage" id="quizFingerStage" aria-label="Soal jumlah jari"></div>
+      <div class="feedback" id="quizFeedback" aria-live="polite">Ayo pilih jawaban yang benar.</div>
+      <div class="number-grid answer-grid" id="quizAnswers" aria-label="Pilihan jawaban"></div>
+
+      <div class="button-row">
+        <button class="action-button" type="button" id="newQuizBtn">Soal Baru</button>
+        <button class="action-button purple" type="button" id="resetQuizBtn">Ulangi Skor</button>
+      </div>
+    </section>
+
+    <section class="panel activity" id="trace" aria-label="Kegiatan menebalkan lambang bilangan dan nama bilangan">
+      <div class="activity-head">
+        <div>
+          <p class="section-label">Kegiatan 3</p>
+          <h2>Tebalkan Lambang Bilangan dan Nama Bilangan</h2>
+          <p>Pilih angka, lalu tebalkan lambang bilangan dan nama bilangannya dengan jari atau mouse.</p>
+        </div>
+        <div class="trace-picker">
+          <label for="traceNumber">Pilih angka</label>
+          <select id="traceNumber"></select>
+        </div>
+      </div>
+
+      <div class="trace-board">
+        <div class="trace-sheet" id="traceSheet">
+          <div class="trace-guide">
+            <div class="trace-digit" id="traceDigit">1</div>
+            <div class="trace-word" id="traceWord">satu</div>
+          </div>
+          <canvas id="traceCanvas" aria-label="Area menebalkan lambang bilangan dan nama bilangan"></canvas>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button class="action-button" type="button" id="clearTraceBtn">Hapus Coretan</button>
+        <button class="action-button orange" type="button" id="randomTraceBtn">Acak Angka</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
